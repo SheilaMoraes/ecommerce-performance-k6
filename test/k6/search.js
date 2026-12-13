@@ -6,7 +6,7 @@ import { BASE_URL } from './config.js';
 
 export const searchDuration = new Trend('search_duration');
 
-export default function () {
+export function searchTest() {
   const response = http.get(
     `${BASE_URL}/search/products?q=notebook`
   );
