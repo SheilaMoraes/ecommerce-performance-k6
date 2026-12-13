@@ -1,5 +1,4 @@
 
-
 import http from 'k6/http';
 import { check } from 'k6';
 import { Trend } from 'k6/metrics';
@@ -15,15 +14,14 @@ export const options = {
       startRate: 1,
       timeUnit: '1s',
 
-      preAllocatedVUs: 5,
-      maxVUs: 10,
+      preAllocatedVUs: 150,
+      maxVUs: 180,
 
-stages: [
-  { duration: '30s', target: 20 },
-  { duration: '30s', target: 40 },
-  { duration: '30s', target: 70 },
-  { duration: '30s', target: 0 },
-],
+      stages: [
+        { duration: '30s', target: 20 },
+        { duration: '30s', target: 40 },
+        { duration: '30s', target: 70 },
+        { duration: '30s', target: 0 },
       ],
     },
   },
