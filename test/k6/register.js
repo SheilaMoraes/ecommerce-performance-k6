@@ -3,7 +3,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { BASE_URL } from './config.js';
 
-export default function () {
+export function registerTest() {
   const uniqueEmail = `qa_${__VU}_${__ITER}@teste.com`;
 
   const payload = JSON.stringify({
