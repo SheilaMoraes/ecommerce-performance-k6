@@ -18,10 +18,12 @@ export const options = {
       preAllocatedVUs: 5,
       maxVUs: 10,
 
-      stages: [
-        { duration: '30s', target: 2 },
-        { duration: '30s', target: 5 },
-        { duration: '30s', target: 0 },
+stages: [
+  { duration: '30s', target: 20 },
+  { duration: '30s', target: 40 },
+  { duration: '30s', target: 70 },
+  { duration: '30s', target: 0 },
+],
       ],
     },
   },
