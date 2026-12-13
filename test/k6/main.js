@@ -8,8 +8,12 @@ import { login } from './auth.js';
 export const authDuration = new Trend('auth_duration');
 
 export const options = {
-  vus: 2,
-  iterations: 3,
+  stages: [
+    { duration: '30s', target: 2 },
+    { duration: '1m', target: 5 },
+    { duration: '30s', target: 0 },
+  ],
+
   thresholds: {
     http_req_duration: ['avg<=400'],
     http_req_failed: ['rate<=0.01'],
@@ -33,7 +37,13 @@ export default function (data) {
 
   check(response, {
     'Consulta autenticada retorna 200': (r) => r.status === 200,
-    'Resposta contém usuário': (r) => Boolean(r.json('user')),
+    'Resposta contém usuário': (r) => {
+      try {
+        return Boolean(r.json('user'));
+      } catch (e) {
+        return false;
+      }
+    },
   });
 
   sleep(1);
