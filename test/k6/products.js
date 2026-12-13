@@ -1,0 +1,33 @@
+
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+import { Trend } from 'k6/metrics';
+import { BASE_URL } from './config.js';
+
+export const productsDuration = new Trend('products_duration');
+
+export default function () {
+  const response = http.get(`${BASE_URL}/products`);
+
+  productsDuration.add(response.timings.duration);
+
+  check(response, {
+    'GET products retorna 200': (r) => r.status === 200,
+    'Resposta contém lista de produtos': (r) => {
+      try {
+        return Array.isArray(r.json('items'));
+      } catch (e) {
+        return false;
+      }
+    },
+    'Resposta contém paginação': (r) => {
+      try {
+        return r.json('total') !== undefined;
+      } catch (e) {
+        return false;
+      }
+    },
+  });
+
+  sleep(1);
+}
