@@ -11,7 +11,7 @@ const searchData = new SharedArray('products search data', function () {
 
 export const productsDuration = new Trend('products_duration');
 
-export default function () {
+export function productsTest() {
   const index = (__VU + __ITER) % searchData.length;
   const item = searchData[index];
 
