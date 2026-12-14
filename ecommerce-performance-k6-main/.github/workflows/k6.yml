@@ -44,7 +44,7 @@ jobs:
           TEST_EMAIL: admin@ecommerce.local
           TEST_PASSWORD: '123456'
 
-            - name: Executar teste aberto
+       -  name: Executar teste aberto
         continue-on-error: true
         run: k6 run test/k6/open.js
         env:
