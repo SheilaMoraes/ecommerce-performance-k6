@@ -1,0 +1,59 @@
+
+name: Testes de Performance K6
+
+on:
+  workflow_dispatch:
+
+jobs:
+  performance-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências da API
+        run: npm install
+
+      - name: Iniciar API
+        run: |
+          npm start > api.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://localhost:3000/status; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat api.log
+          exit 1
+
+      - name: Instalar K6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '1.7.1'
+
+      - name: Executar teste fechado
+        run: k6 run test/k6/main.js
+        env:
+          BASE_URL: http://localhost:3000
+          TEST_EMAIL: admin@ecommerce.local
+          TEST_PASSWORD: '123456'
+
+            - name: Executar teste aberto
+        continue-on-error: true
+        run: k6 run test/k6/open.js
+        env:
+          BASE_URL: http://localhost:3000
+
+      - name: Executar teste de pedidos
+        continue-on-error: true
+        run: k6 run test/k6/orders.js
+        env:
+          BASE_URL: http://localhost:3000
+          TEST_EMAIL: admin@ecommerce.local
+          TEST_PASSWORD: '123456'
